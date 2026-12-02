@@ -1,66 +1,72 @@
-# The Science of Networking: A Marketer’s Introduction to Graph Theory
+# The Science of Networking: A Marketer's Introduction to Graph Theory
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/joedom99/science-of-networking/blob/main/science_of_networking.ipynb)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![NetworkX](https://img.shields.io/badge/NetworkX-Graph%20Theory-138D90)
+![NetworkX](https://img.shields.io/badge/NetworkX-Graph%20Theory-6db7ac)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![Matplotlib](https://img.shields.io/badge/Matplotlib-11557c)
 ![Method: Monte Carlo](https://img.shields.io/badge/Method-Monte%20Carlo-f58235)
+![License: MIT](https://img.shields.io/badge/License-MIT-212f3f)
 
-Companion notebook for **The Science of Networking: A Marketer’s Introduction to Graph Theory**, an upcoming article on [Marketing Data Science with Joe Domaleski](https://blog.marketingdatascience.ai).
+Companion notebook for **The Science of Networking: A Marketer's Introduction to Graph Theory**, an upcoming article on [Marketing Data Science with Joe Domaleski](https://blog.marketingdatascience.ai).
 
-![A fictional network of 50 people, colored by five primary professional circles](networking_outputs/figures/01_professional_network.png)
+![A simulated network of 50 fictional people, colored by five primary professional circles](figures/fig03_professional_network.png)
 
 ## What This Is
 
-Building a professional network involves more than collecting contacts. How people connect can affect the routes through which introductions, information, and referrals travel.
+Building a professional network involves more than collecting contacts. How people are connected affects the routes that introductions, information, and referrals can travel.
 
-This notebook explores those ideas with 50 fictional people across five overlapping professional circles: business owners, Chamber members, civic volunteers, technology professionals, and university alumni. It introduces graph theory, compares four measures of centrality, distinguishes weak ties from bridges, and models directed referrals.
+This notebook explores those ideas with 50 fictional people across five overlapping professional circles: business owners, Chamber members, civic volunteers, technology professionals, and university alumni. It introduces graph theory, compares four measures of centrality, separates weak ties from bridges, and models business referrals as a directed, weighted network.
 
-The centerpiece is a controlled simulation: what changes when someone makes five connections within their circle, five connections across circles, or five introductions among existing contacts? Each strategy starts with the same network and adds exactly five relationships. We repeat the comparison over 300 networks, then check two alternative settings with another 100 networks each.
+The centerpiece is a matched simulation. What changes when someone makes five new connections within their own circle, five connections across circles, or five introductions among people they already know? Each strategy starts from the same network and the same person, and adds exactly five relationships. The comparison is repeated over 300 networks, then checked at two other settings with 100 networks each.
 
-All data are synthetic. Fixed seeds and pinned analysis packages make the calculations reproducible; the assumptions and selection rules are explained alongside the code.
+All data are simulated. No real people, organizations, or referrals are represented. Fixed seeds make the calculations reproducible, and the assumptions are explained alongside the code.
 
 ## What's Inside
 
 | Section | What it shows |
 |---|---|
-| 1. Setup | Dependencies, random seeds, and a consistent visual style |
-| 2. A professional community | 50 fictional people with overlapping affiliations |
-| 3. Network structure | Nodes, edges, adjacency matrices, density, paths, and clustering |
-| 4. Centrality | Degree, betweenness, closeness, and eigenvector centrality |
-| 5. Weak ties | Relationship strength, bridges, and structural holes |
-| 6. Networking strategies | Matched five-edge experiments, distributions, and sensitivity checks |
-| 7. Referral marketing | Directed, weighted referrals and recipient concentration |
-| 8. Results and interpretation | Practical questions, computed findings, and limitations |
-| 9. Checks and exports | Built-in consistency checks, tables, and article-ready figures |
+| Settings | Seeds, probabilities, and run counts in one labeled cell |
+| 1. Nodes, edges, and degree | A six-person example graph and its adjacency matrix |
+| 2. A fictional professional community | 50 people with overlapping affiliations |
+| 3. Network structure | Density, paths, diameter, clustering, and a random-network comparison |
+| 4. Four measures of centrality | Degree, betweenness, closeness, and eigenvector centrality, with ties marked |
+| 5. Weak ties, bridges, and structural holes | Relationship strength, bridges, and effective size |
+| 6. A matched experiment | Three ways to add five relationships, plus a sensitivity check |
+| 7. Directed, weighted referrals | Referrals sent and received, and flows between circles |
+| 8. Practical networking | Everyday networking advice mapped to network science concepts |
+| 9. Limitations | What the simulation does and does not show |
+| 10. Validation and export | Checks that raise an error on failure, and saved outputs |
 
 ### Repository structure
 
 ```text
 science-of-networking/
 ├── science_of_networking.ipynb    # Self-contained notebook with saved outputs
-├── networking_outputs/
-│   ├── figures/                  # Seven figures in PNG (300 dpi), SVG, and PDF
-│   ├── data/                     # Synthetic data, simulation runs, and summary tables
-│   ├── FIGURES.md                # Captions and alt text
-│   ├── figure_captions.json       # Captions in a machine-readable format
-│   ├── manifest.json             # Seeds, versions, parameters, and sampling counts
-│   └── computed_findings.txt     # Results generated by the notebook
+├── figures/                       # Article figures as PNG (300 dpi)
+│   ├── fig01_...                  # Conceptual illustration made outside the notebook
+│   └── fig02_... to fig11_...     # Generated by the notebook
+├── tables/                        # Four article tables as PNG and CSV
+├── data/                          # Synthetic data, simulation runs, and summaries
+│   ├── article_numbers.json       # Every number quoted in the article
+│   └── manifest.json              # Seeds, versions, parameters, and sampling counts
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
+Figure and table numbers match the article.
+
 ### How to run it
 
-Click **Open in Colab** above, then select **Runtime → Run all** using a CPU runtime. The notebook installs its pinned analysis packages in the first cell. No API keys, external datasets, or Google Drive connection are needed. Allow several minutes. If Colab requests a runtime restart after installation, restart and run all cells again.
+Click **Open in Colab** above, then choose **Runtime**, then **Run all**. The notebook uses only libraries that are already installed in Colab. No API keys, outside datasets, or Google Drive connection are needed. The simulations take a minute or two.
 
-The badge targets `joedom99/science-of-networking` on the `main` branch. Until the files are uploaded there, open [Google Colab](https://colab.research.google.com), choose **Upload**, and select the notebook directly.
+The notebook tries to download the Lato font for the figures and falls back to a default font if that fails. Set `DOWNLOAD_LATO = False` in the Settings cell to skip the download.
 
-The last section checks the calculations and saves figures and tables under `networking_outputs/`. To download those outputs from Colab, set `DOWNLOAD_OUTPUTS = True` in the optional download cell and run that cell.
+Figures are saved to `figures/`, tables to `tables/`, and data to `data/`. To download everything from Colab as one ZIP file, set `DOWNLOAD_OUTPUTS = True` in the Settings cell before running.
 
-To run locally in a Python environment:
+To run locally:
 
 ```bash
 git clone https://github.com/joedom99/science-of-networking.git
@@ -70,53 +76,62 @@ python -m pip install notebook
 python -m notebook science_of_networking.ipynb
 ```
 
-Run the cells from top to bottom. The saved notebook was executed locally with Python 3.12.1 and all built-in checks passed. Google Colab verification is pending; a Colab badge is a launch link, not a testing certification.
+Run the cells from top to bottom. The saved notebook was executed with Python 3.13 and all built-in checks passed.
 
 ## Key Results
 
 With the default assumptions, averaged over 300 matched networks:
 
-| Strategy | Change in focal two-hop reach | Change in network mean path length |
+| Strategy | Change in focal person's two-hop reach | Change in network mean path length |
 |---|---:|---:|
-| Within-circle connections | +6.68 people | −0.043 steps |
-| Across-circle connections | +11.51 people | −0.067 steps |
-| Introductions among existing contacts | 0 people, by construction | −0.040 steps |
+| Within-circle connections | +6.68 people | -0.043 steps |
+| Across-circle connections | +11.51 people | -0.067 steps |
+| Introductions among existing contacts | 0 people, by design | -0.040 steps |
 
-- **The same number of edges can produce different structural outcomes.** Across-circle connections increased two-hop reach more on average in this simulated population.
-- **Density cannot distinguish these strategies.** Each adds five relationships, so each increases density by exactly 5/1,225, or about 0.00408.
-- **Introductions can shorten routes for the community without adding contacts for the introducer.** Adding edges among existing neighbors cannot shorten distances from the focal person, so unchanged focal closeness and two-hop reach are mathematical consequences of this design.
-- **Centrality measures answer different questions.** A high score describes a structural position; it does not establish trust, competence, or business value.
-- **Weak ties and bridges are different concepts.** A low-strength relationship need not connect otherwise separated groups.
+- **The same number of new relationships can produce different outcomes.** Focal people started with an average two-hop reach of 26.5 of the 49 other people. Across-circle connections added about 72% more reach than within-circle connections, and did better in 265 of the 300 matched networks.
+- **Density cannot tell these strategies apart.** Each adds five relationships, so each raises density by exactly 5/1,225, or about 0.00408.
+- **Introductions help the community more than the introducer.** They shortened paths and increased clustering across the network while lowering the introducer's own betweenness centrality. The introducer's degree, closeness, and two-hop reach cannot change under this design, so those zeros are not findings.
+- **Centrality measures answer different questions.** In the example network, one person leads on degree, betweenness, and eigenvector centrality, and ties for the highest closeness with a person who has 8 direct relationships to their 13. A high score describes a position in the network. It does not establish trust, competence, or business value.
+- **Weak ties and bridges are different things.** Of 118 relationships, 43 are weak ties and 58 cross primary circles, but only one is a bridge, and it is one person's only relationship.
+- **Referrals stayed close to home.** Of 286 simulated referrals, 55% went to someone in the same primary circle, and the five largest recipients received 23% of the total.
 
-![Distributions of changes in reach, betweenness, path length, and a targeted-removal resilience measure across 300 matched networks](networking_outputs/figures/05_strategy_distributions.png)
+![Distributions of changes in two-hop reach, betweenness, path length, and clustering across 300 matched networks](figures/fig09_strategy_distributions.png)
 
-The notebook reports variability and paired comparisons alongside these averages. Boxplot whiskers show the 5th and 95th percentiles, not confidence intervals.
+Boxes show the middle 50% of results and whiskers show the 5th and 95th percentiles. These describe variation in the simulation. They are not confidence intervals.
 
 ## Assumptions and Limitations
 
-These are illustrative simulations, not real client data or evidence of increased sales. Relationship probabilities, affiliations, strength, and referral counts are artificial. The model assumes every new relationship succeeds, and equal edge counts do not imply equal effort.
+These are illustrative simulations, not client data or evidence of increased sales. Relationship probabilities, affiliations, strength, and referral counts are artificial. People who share an affiliation are made more likely to connect, so homophily is an assumption of the model and not something it discovers. Relationship strength is assigned at random, so nothing here tests the strength of weak ties.
 
-The main experiment accepted 300 connected networks from 407 draws. Each focal person also had to have enough eligible choices for all strategies. Results therefore describe a selected synthetic population. The two sensitivity settings explore only a small part of the possible assumptions.
+The main experiment accepted 300 connected networks from 407 draws. Each focal person also had to have at least five possible choices under all three strategies. About half the people in a typical network qualify, and they tend to have more contacts than average. The results describe that selected group.
 
-The resilience measure considers removal of one fixed baseline broker and often has little room to improve. Referral counts do not represent conversions, revenue, or customer lifetime value. Review the full distributions and assumptions before interpreting a strategy as better for a particular purpose.
+The model assumes every new relationship forms successfully, and five new relationships do not represent the same effort under each strategy. The sensitivity check covers three settings. Referral counts are not conversions, revenue, or customer lifetime value.
 
 ## Related Articles
 
-- [How to Network and Make Connections in the Local Community](https://thecitizen.com/2023/03/28/how-to-network-and-make-connections-in-the-local-community/) — the original newspaper column that inspired this project
-- [Introduction to Monte Carlo Simulation for Marketers](https://blog.marketingdatascience.ai/introduction-to-monte-carlo-simulation-for-marketers-8cb0077f1566)
-- [Reproducibility, Replicability, and Generalizability in Digital Marketing Analytics](https://blog.marketingdatascience.ai/reproducibility-replicability-and-generalizability-in-digital-marketing-analytics-c43bad85dc07)
-- [Introducing the Marketing Analytics Credibility Model (MACM)](https://blog.marketingdatascience.ai/introducing-the-marketing-analytics-credibility-model-macm-0700dea3c08e)
+- [How to Network and Make Connections in the Local Community](https://thecitizen.com/2023/03/28/how-to-network-and-make-connections-in-the-local-community/), the newspaper column that inspired this project
+- [Objective Functions for Marketers: How Models Decide What 'Best' Means](https://blog.marketingdatascience.ai/objective-functions-for-marketers-how-models-decide-what-best-means-b737f1705d6b)
 - [The Cobra Effect: When Marketing Metrics Bite Back](https://blog.marketingdatascience.ai/the-cobra-effect-when-marketing-metrics-bite-back-d4ac686c1b8d)
+- [Reproducibility, Replicability, and Generalizability in Digital Marketing Analytics](https://blog.marketingdatascience.ai/reproducibility-replicability-and-generalizability-in-digital-marketing-analytics-c43bad85dc07)
+- [Introduction to Monte Carlo Simulation for Marketers](https://blog.marketingdatascience.ai/introduction-to-monte-carlo-simulation-for-marketers-8cb0077f1566)
+- [Introducing the Marketing Analytics Credibility Model (MACM)](https://blog.marketingdatascience.ai/introducing-the-marketing-analytics-credibility-model-macm-0700dea3c08e)
 - [Customer Lifetime Value: What Is a Customer Really Worth?](https://blog.marketingdatascience.ai/customer-lifetime-value-what-is-a-customer-really-worth-47cf0efc510c)
 
 ## References
 
-- Granovetter, Mark S. “The Strength of Weak Ties.” *American Journal of Sociology*, 1973. [DOI](https://doi.org/10.1086/225469)
-- Freeman, Linton C. “Centrality in Social Networks: Conceptual Clarification.” *Social Networks*, 1978–79. [DOI](https://doi.org/10.1016/0378-8733(78)90021-7)
-- Burt, Ronald S. “Structural Holes and Good Ideas.” *American Journal of Sociology*, 2004. [DOI](https://doi.org/10.1086/421787)
+- Burt, Ronald S. "Structural Holes and Good Ideas." *American Journal of Sociology*, 2004. [DOI](https://doi.org/10.1086/421787)
+- Easley, David, and Jon Kleinberg. [*Networks, Crowds, and Markets: Reasoning about a Highly Connected World*](https://www.cs.cornell.edu/home/kleinber/networks-book/). Cambridge UP, 2010.
+- Freeman, Linton C. "Centrality in Social Networks: Conceptual Clarification." *Social Networks*, 1978-79. [DOI](https://doi.org/10.1016/0378-8733(78)90021-7)
+- Granovetter, Mark S. "The Strength of Weak Ties." *American Journal of Sociology*, 1973. [DOI](https://doi.org/10.1086/225469)
+- Rajkumar, Karthik, et al. "A Causal Test of the Strength of Weak Ties." *Science*, 2022. [DOI](https://doi.org/10.1126/science.abl4476)
+- Schmitt, Philipp, et al. "Referral Programs and Customer Value." *Journal of Marketing*, 2011. [DOI](https://doi.org/10.1509/jm.75.1.46)
 - [NetworkX centrality documentation](https://networkx.org/documentation/stable/reference/algorithms/centrality.html)
 
-Additional references appear in the notebook. This project illustrates network concepts; it does not reproduce the empirical studies above.
+This project illustrates network concepts. It does not reproduce the empirical studies above.
+
+## License
+
+Released under the MIT License. See `LICENSE`.
 
 ## Author
 
