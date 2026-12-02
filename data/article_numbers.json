@@ -1,0 +1,82 @@
+{
+  "structure": {
+    "people": 50.0,
+    "relationships": 118.0,
+    "possible_relationships": 1225.0,
+    "density": 0.0963265306122449,
+    "average_degree": 4.72,
+    "median_degree": 4.0,
+    "max_degree": 13.0,
+    "mean_clustering": 0.16656043956043956,
+    "mean_clustering_random_same_size": 0.09282413882413881,
+    "average_shortest_path": 2.6587755102040815,
+    "diameter": 5.0,
+    "people_with_two_affiliations": 11.0
+  },
+  "centrality_leaders": {
+    "degree": [
+      "Person 50"
+    ],
+    "betweenness": [
+      "Person 50"
+    ],
+    "closeness": [
+      "Person 37",
+      "Person 50"
+    ],
+    "eigenvector": [
+      "Person 50"
+    ]
+  },
+  "closeness_tie": {
+    "person_37_degree": 8,
+    "person_50_degree": 13,
+    "closeness": 0.4803921568627451
+  },
+  "ties": {
+    "relationships": 118,
+    "weak_ties": 43,
+    "cross_circle": 58,
+    "cross_circle_sharing_a_secondary_affiliation": 28,
+    "bridges": 1
+  },
+  "person_50_effective_size": 10.692307692307692,
+  "experiment": {
+    "accepted_networks": 300.0,
+    "disconnected_networks_rejected": 107.0,
+    "baseline_two_hop_reach": 26.543333333333333,
+    "two_hop_gain_within": 6.683333333333334,
+    "two_hop_gain_across": 11.51,
+    "two_hop_after_within": 33.22666666666667,
+    "two_hop_after_across": 38.053333333333335,
+    "across_advantage_percent": 72.21945137157107,
+    "across_better": 265.0,
+    "within_better": 23.0,
+    "tied": 12.0,
+    "eligible_people_per_network": 24.576666666666668,
+    "focal_person_average_contacts": 6.463333333333333,
+    "everyone_average_contacts": 5.232933333333333
+  },
+  "sensitivity_two_hop_gain": {
+    "0.01": {
+      "Within circle": 5.73,
+      "Across circles": 11.41
+    },
+    "0.025": {
+      "Within circle": 6.683333333333334,
+      "Across circles": 11.51
+    },
+    "0.06": {
+      "Within circle": 6.88,
+      "Across circles": 9.51
+    }
+  },
+  "referrals": {
+    "total_referrals": 286,
+    "within_circle_referrals": 156,
+    "within_circle_share": 0.5454545454545454,
+    "top_five_recipient_share": 0.22727272727272727,
+    "relationships_with_referrals_in_both_directions": 56,
+    "relationships": 118
+  }
+}

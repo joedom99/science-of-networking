@@ -1,0 +1,11 @@
+Person,Primary circle,Received,Sent,Received minus sent
+Person 05,Business owners,13,5,+8
+Person 27,Civic volunteers,13,10,+3
+Person 32,Technology,13,15,-2
+Person 44,University alumni,13,13,0
+Person 49,University alumni,13,6,+7
+Person 14,Chamber members,12,5,+7
+Person 35,Technology,11,8,+3
+Person 31,Technology,10,7,+3
+Person 34,Technology,10,11,-1
+Person 24,Civic volunteers,9,3,+6

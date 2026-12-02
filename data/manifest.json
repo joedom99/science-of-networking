@@ -1,0 +1,46 @@
+{
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2"
+  },
+  "seed": 20261201,
+  "demo_seed": 1835189055,
+  "parameters": {
+    "people": 50,
+    "p_shared": 0.28,
+    "p_other": 0.025,
+    "p_second": 0.3,
+    "weak_threshold": 0.35,
+    "new_edges": 5,
+    "main_runs": 300,
+    "sensitivity_runs": 100,
+    "sensitivity_p_other": [
+      0.01,
+      0.06
+    ]
+  },
+  "main_sampling": {
+    "attempts": 407,
+    "accepted": 300,
+    "disconnected": 107,
+    "no_eligible_ego": 0
+  },
+  "sensitivity_sampling": {
+    "0.01": {
+      "attempts": 166,
+      "accepted": 100,
+      "disconnected": 66,
+      "no_eligible_ego": 0
+    },
+    "0.06": {
+      "attempts": 107,
+      "accepted": 100,
+      "disconnected": 7,
+      "no_eligible_ego": 0
+    }
+  },
+  "note": "All results are simulated."
+}

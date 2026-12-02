@@ -1,0 +1,51 @@
+id,name,primary,groups
+0,Person 01,Business owners,Business owners
+1,Person 02,Business owners,Business owners
+2,Person 03,Business owners,Business owners
+3,Person 04,Business owners,Business owners
+4,Person 05,Business owners,Business owners
+5,Person 06,Business owners,Business owners
+6,Person 07,Business owners,Business owners
+7,Person 08,Business owners,Business owners
+8,Person 09,Business owners,Business owners
+9,Person 10,Business owners,Business owners;Chamber members
+10,Person 11,Chamber members,Chamber members
+11,Person 12,Chamber members,Chamber members
+12,Person 13,Chamber members,Chamber members;University alumni
+13,Person 14,Chamber members,Chamber members
+14,Person 15,Chamber members,Chamber members
+15,Person 16,Chamber members,Chamber members
+16,Person 17,Chamber members,Chamber members
+17,Person 18,Chamber members,Chamber members
+18,Person 19,Chamber members,Chamber members
+19,Person 20,Chamber members,Business owners;Chamber members
+20,Person 21,Civic volunteers,Civic volunteers
+21,Person 22,Civic volunteers,Civic volunteers
+22,Person 23,Civic volunteers,Chamber members;Civic volunteers
+23,Person 24,Civic volunteers,Civic volunteers
+24,Person 25,Civic volunteers,Civic volunteers
+25,Person 26,Civic volunteers,Civic volunteers
+26,Person 27,Civic volunteers,Civic volunteers;Technology
+27,Person 28,Civic volunteers,Civic volunteers
+28,Person 29,Civic volunteers,Civic volunteers
+29,Person 30,Civic volunteers,Business owners;Civic volunteers
+30,Person 31,Technology,Chamber members;Technology
+31,Person 32,Technology,Technology
+32,Person 33,Technology,Technology
+33,Person 34,Technology,Chamber members;Technology
+34,Person 35,Technology,Technology;University alumni
+35,Person 36,Technology,Technology
+36,Person 37,Technology,Business owners;Technology
+37,Person 38,Technology,Technology
+38,Person 39,Technology,Technology
+39,Person 40,Technology,Technology
+40,Person 41,University alumni,University alumni
+41,Person 42,University alumni,University alumni
+42,Person 43,University alumni,University alumni
+43,Person 44,University alumni,University alumni
+44,Person 45,University alumni,University alumni
+45,Person 46,University alumni,University alumni
+46,Person 47,University alumni,University alumni
+47,Person 48,University alumni,University alumni
+48,Person 49,University alumni,University alumni
+49,Person 50,University alumni,Civic volunteers;University alumni
