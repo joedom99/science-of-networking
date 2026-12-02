@@ -1,0 +1,40 @@
+{
+  "versions": {
+    "python": "3.12.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "networkx": "3.4.2",
+    "matplotlib": "3.9.4"
+  },
+  "seed": 20261201,
+  "demo_seed": 1835189055,
+  "main_runs": 300,
+  "parameters": {
+    "n": 50,
+    "p_shared": 0.28,
+    "p_other": 0.025,
+    "overlap_probability": 0.3,
+    "new_edges": 5
+  },
+  "main_sampling": {
+    "attempts": 407,
+    "accepted": 300,
+    "disconnected": 107,
+    "no_eligible_ego": 0
+  },
+  "sensitivity_sampling": {
+    "0.01": {
+      "attempts": 166,
+      "accepted": 100,
+      "disconnected": 66,
+      "no_eligible_ego": 0
+    },
+    "0.06": {
+      "attempts": 107,
+      "accepted": 100,
+      "disconnected": 7,
+      "no_eligible_ego": 0
+    }
+  },
+  "verification": "All notebook assertions passed"
+}

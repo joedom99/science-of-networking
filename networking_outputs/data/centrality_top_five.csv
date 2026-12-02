@@ -1,0 +1,6 @@
+degree,betweenness,closeness,eigenvector
+Person 50,Person 50,Person 37,Person 50
+Person 13,Person 32,Person 50,Person 49
+Person 32,Person 34,Person 34,Person 13
+Person 34,Person 07,Person 32,Person 35
+Person 07,Person 37,Person 29,Person 32

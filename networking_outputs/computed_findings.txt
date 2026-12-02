@@ -1,0 +1,11 @@
+# Computed simulation findings
+
+300 accepted baseline networks, five new edges in each strategy.
+
+                    delta_degree  delta_betweenness  delta_closeness  delta_two_hop  delta_density  delta_clustering  delta_mean_path  delta_resilience
+strategy                                                                                                                                               
+Within circle            0.10204            0.05760          0.05448        6.68333        0.00408           0.02449         -0.04263           0.00041
+Across circles           0.10204            0.08466          0.08153       11.51000        0.00408           0.00410         -0.06663           0.00041
+Introduce contacts       0.00000           -0.02734          0.00000        0.00000        0.00408           0.01989         -0.03961           0.00014
+
+These are descriptive synthetic results, not real-world treatment effects.
